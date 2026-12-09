@@ -1,5 +1,6 @@
 import React from 'react';
 
+import accueil from '@/data/accueil.json';
 import rubriques from '@/data/rubriques.json';
 import { colors } from '@/theme';
 import type { CategoryId } from '@/types';
@@ -13,7 +14,8 @@ import type { CategoryId } from '@/types';
  * porte déjà ce titre et ce texte, mais l'application le remplace en
  * démarrant : sans cet en-tête, le moteur verrait une grille sans titre ni
  * texte — exactement la page « mince » qu'on veut éviter. Les deux lisent le
- * même fichier, `src/data/rubriques.json`, et disent donc la même chose.
+ * même fichier — `src/data/rubriques.json` pour les catégories,
+ * `src/data/accueil.json` pour l'accueil — et disent donc la même chose.
  *
  * De vraies balises — <h1>, <p>, <a> — plutôt que des composants : c'est la
  * structure qu'un moteur lit, et le lien vers le guide mène à une page HTML
@@ -40,7 +42,8 @@ export function FeedIntro({ category }: { category?: CategoryId }) {
   if (!rubrique) {
     return (
       <header style={styles.entete}>
-        <h1 style={{ ...styles.titre, fontSize: 18 }}>Matériel de tir à l’arc d’occasion, entre archers</h1>
+        <h1 style={{ ...styles.titre, fontSize: 18 }}>{accueil.titre}</h1>
+        <p style={styles.texte}>{accueil.intro}</p>
       </header>
     );
   }

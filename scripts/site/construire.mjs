@@ -44,6 +44,10 @@ const { _: _note, ...RUBRIQUES } = JSON.parse(
   fs.readFileSync(path.join(racineProjet, 'src/data/rubriques.json'), 'utf8'),
 );
 
+// Même principe pour l'accueil : son titre et son texte vivent dans
+// src/data/accueil.json, que l'application web affiche aussi.
+const ACCUEIL = JSON.parse(fs.readFileSync(path.join(racineProjet, 'src/data/accueil.json'), 'utf8'));
+
 // ---------------------------------------------------------------------------
 // Configuration publique
 // ---------------------------------------------------------------------------
@@ -312,6 +316,7 @@ const organisation = {
   url: `${SITE}/`,
   logo: `${SITE}/emblem.png`,
   slogan: 'Le marché d’occasion entre archers',
+  description: 'Place de marché française de l’archerie d’occasion : matériel de tir à l’arc acheté et vendu entre archers.',
   email: 'contact@archersmarket.fr',
   areaServed: { '@type': 'Country', name: 'France' },
   sameAs: [
@@ -331,9 +336,11 @@ const listeAccueil = annonces
 ecrire(
   'index.html',
   page({
-    titre: 'Archers Market — Matériel de tir à l’arc d’occasion entre archers',
+    // « Archerie d’occasion » en tête : c'est la requête que l'accueil doit
+    // porter. « Tir à l'arc » reste dans le titre pour ceux qui le disent ainsi.
+    titre: 'Archerie d’occasion : matériel de tir à l’arc entre archers — Archers Market',
     description:
-      'Arcs classiques et à poulies, branches, poignées, viseurs, flèches d’occasion, entre archers. Paiement protégé jusqu’à réception, envoi adapté aux arcs longs. Publier est gratuit.',
+      'Archerie d’occasion entre archers : arcs classiques et à poulies, branches, poignées, viseurs, flèches. Paiement protégé jusqu’à réception, envoi adapté aux arcs longs. Publier est gratuit.',
     canonique: `${SITE}/`,
     donnees: {
       '@context': 'https://schema.org',
@@ -344,6 +351,7 @@ ecrire(
           '@id': `${SITE}/#site`,
           url: `${SITE}/`,
           name: 'Archers Market',
+          description: ACCUEIL.intro,
           inLanguage: 'fr-FR',
           publisher: { '@id': `${SITE}/#organisation` },
         },
@@ -359,7 +367,7 @@ ecrire(
         },
       ],
     },
-    contenu: `${enteteSite}<main style="max-width:760px;margin:0 auto;padding:24px 20px"><h1>Le marché d’occasion entre archers</h1><p>Achetez et vendez votre matériel de tir à l’arc d’occasion entre passionnés. Publier est gratuit, et le vendeur touche son prix entier.</p><h2>Par catégorie</h2><ul>${lienCategories()}</ul><h2>Dernières annonces</h2><ul style="padding-left:20px">${listeAccueil}</ul><p><a href="/materiel-occasion.html">Guides du matériel d’occasion</a> · <a href="/a-propos.html">À propos</a> · <a href="/mentions-legales.html">Mentions légales</a></p></main>`,
+    contenu: `${enteteSite}<main style="max-width:760px;margin:0 auto;padding:24px 20px"><h1>${html(ACCUEIL.titre)}</h1><p>${html(ACCUEIL.intro)}</p><h2>Par catégorie</h2><ul>${lienCategories()}</ul><h2>Dernières annonces</h2><ul style="padding-left:20px">${listeAccueil}</ul><p><a href="/materiel-occasion.html">Guide du matériel d’archerie d’occasion</a> · <a href="/a-propos.html">À propos</a> · <a href="/mentions-legales.html">Mentions légales</a></p></main>`,
   }),
 );
 
@@ -397,7 +405,7 @@ for (const a of annonces) {
   const image = a.photos[0];
 
   const contenu = `${enteteSite}<main style="max-width:760px;margin:0 auto;padding:24px 20px">
-<nav style="font-size:13px;color:#909095"><a href="/">Annonces</a> → <a href="${html(urlCategorie(a.category))}">${html(categorie)}</a></nav>
+<nav style="font-size:13px;color:#909095"><a href="/">Archerie d’occasion</a> → <a href="${html(urlCategorie(a.category))}">${html(categorie)}</a></nav>
 <h1 style="margin:8px 0">${html(a.title)}</h1>
 <p style="font-size:24px;font-weight:800;color:#DF6F27;margin:0 0 12px">${html(prix(a.price))}</p>
 ${image ? `<img src="${html(image)}" alt="${html(a.title)}" width="720" style="max-width:100%;height:auto;border-radius:12px" />` : ''}
@@ -434,7 +442,7 @@ ${voisines(a)}
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Annonces', item: `${SITE}/` },
+          { '@type': 'ListItem', position: 1, name: 'Archerie d’occasion', item: `${SITE}/` },
           { '@type': 'ListItem', position: 2, name: categorie, item: urlCategorie(a.category) },
           { '@type': 'ListItem', position: 3, name: a.title, item: url },
         ],
@@ -494,7 +502,7 @@ for (const id of Object.keys(CATEGORIES)) {
     .join('');
 
   const contenu = `${enteteSite}<main style="max-width:760px;margin:0 auto;padding:24px 20px">
-<nav style="font-size:13px;color:#909095"><a href="/">Annonces</a> → ${html(rubrique.titre)}</nav>
+<nav style="font-size:13px;color:#909095"><a href="/">Archerie d’occasion</a> → ${html(rubrique.titre)}</nav>
 <h1 style="margin:8px 0">${html(rubrique.titre)}</h1>
 <p>${html(rubrique.intro)}</p>
 <p>À lire avant d’acheter : <a href="${html(rubrique.guide.href)}">${html(rubrique.guide.label)}</a>.</p>
@@ -527,7 +535,7 @@ ${categoriesPeuplees.length > (n ? 1 : 0) ? `<h2>Les autres catégories</h2><ul>
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Annonces', item: `${SITE}/` },
+          { '@type': 'ListItem', position: 1, name: 'Archerie d’occasion', item: `${SITE}/` },
           { '@type': 'ListItem', position: 2, name: rubrique.titre, item: url },
         ],
       },
@@ -621,7 +629,7 @@ for (const [chemin, { titre, index }] of Object.entries(ECRANS)) {
 ecrire(
   '404.html',
   page({
-    titre: 'Archers Market — le marché d’occasion entre archers',
+    titre: 'Archers Market — archerie d’occasion entre archers',
     description: 'Le marché d’occasion entre archers.',
     robots: 'noindex, follow',
   }),
@@ -637,11 +645,14 @@ const entrees = [];
 
 // Les pages éditoriales, telles que docs/sitemap.xml les date. L'accueil fait
 // exception : c'est le fil d'annonces, et il change avec chaque annonce — sa
-// date est celle de la plus récente.
+// date est celle de la plus récente, ou celle de docs/sitemap.xml si son texte
+// (src/data/accueil.json) a changé depuis. Sans ce second cas, une réécriture
+// de l'accueil ne serait signalée aux moteurs qu'à la prochaine annonce.
 for (const bloc of fs.readFileSync(path.join(docs, 'sitemap.xml'), 'utf8').matchAll(/<url>([\s\S]*?)<\/url>/g)) {
   const loc = /<loc>([^<]+)<\/loc>/.exec(bloc[1])?.[1];
   if (!loc) continue;
-  const lastmod = loc === `${SITE}/` ? plusRecent(annonces) ?? /<lastmod>([^<]+)</.exec(bloc[1])?.[1] : /<lastmod>([^<]+)</.exec(bloc[1])?.[1];
+  const ecrite = /<lastmod>([^<]+)</.exec(bloc[1])?.[1];
+  const lastmod = loc === `${SITE}/` ? [plusRecent(annonces), ecrite].filter(Boolean).sort().at(-1) : ecrite;
   entrees.push({ loc, lastmod, priority: /<priority>([^<]+)</.exec(bloc[1])?.[1] });
 }
 entrees.push({ loc: `${SITE}/wanted`, priority: '0.6' });

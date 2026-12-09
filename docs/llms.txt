@@ -1,7 +1,7 @@
 # Archers Market
 
-> Place de marché française du matériel de tir à l'arc d'occasion entre
-> particuliers, sur le site archersmarket.fr et dans une application mobile
+> Place de marché française de l'archerie d'occasion : le matériel de tir à
+> l'arc acheté et vendu entre particuliers, sur le site archersmarket.fr et dans une application mobile
 > gratuite pour iPhone et Android. Le site et l'application donnent accès au
 > même marché : mêmes annonces, mêmes comptes, même paiement protégé. Arcs classiques et à poulies, branches, poignées, viseurs,
 > stabilisation, flèches et accessoires, décrits avec les caractéristiques

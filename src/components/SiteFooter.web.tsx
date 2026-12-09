@@ -107,8 +107,8 @@ export function SiteFooter() {
         <div style={styles.colonne}>
           <p style={styles.titre}>Archers Market</p>
           <p style={styles.marque}>
-            Le marché d’occasion entre archers. Publier est gratuit, et le vendeur touche son
-            prix entier.
+            Le marché de l’<a href="/" style={{ ...styles.lien, textDecoration: 'underline' }}>archerie d’occasion</a> entre
+            archers. Publier est gratuit, et le vendeur touche son prix entier.
             <br />
             <a href="mailto:contact@archersmarket.fr" style={styles.lien}>
               contact@archersmarket.fr

@@ -1,0 +1,5 @@
+{
+  "_": "Titre et texte d’introduction de l’accueil du site, partagés par l’application web (FeedIntro.web.tsx) et par la page pré-rendue (scripts/site/construire.mjs). Le titre vise la requête « archerie d’occasion » : la changer ici la change partout.",
+  "titre": "Archerie d’occasion : le marché entre archers",
+  "intro": "Arcs, branches, poignées, viseurs, flèches : le matériel de tir à l’arc d’occasion, acheté et vendu entre archers partout en France, avec paiement protégé jusqu’à réception."
+}
